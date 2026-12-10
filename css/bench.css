@@ -405,3 +405,30 @@
 .chem-events li.key { color: var(--key); font-size: .95rem; font-weight: 700; }
 .chem-events li.bad { color: var(--key); font-weight: 700; }
 .chem-info { grid-template-columns: 1fr; }
+
+/* ── tutorial pop-over ── */
+.tutorial {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  background: rgba(15, 27, 45, .55);
+}
+.tutorial[hidden] { display: none; }
+.tutorial-card {
+  position: relative; width: min(560px, 100%); max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: var(--panel); border-radius: 16px; padding: 1.4rem 1.6rem 1.2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.tutorial-card h2 { font-size: 1.3rem; margin-bottom: .7rem; }
+.tutorial-card ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+.tutorial-card li { margin-bottom: .35rem; }
+.tutorial-count { margin: 0 0 .3rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+.tutorial-tip { padding: .55rem .75rem; border-radius: 8px; background: var(--accent-soft); color: var(--accent-2); font-size: .86rem; }
+.tutorial-x {
+  position: absolute; top: .6rem; right: .8rem; border: 0; background: transparent;
+  font-size: 1.6rem; line-height: 1; color: var(--ink-soft); cursor: pointer;
+}
+.tutorial-x:hover { color: var(--ink); }
+.tutorial-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.tutorial-dots { display: flex; gap: .35rem; flex-wrap: wrap; }
+.tutorial-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; }
+.tutorial-dots button.on { background: var(--accent); }

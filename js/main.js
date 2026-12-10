@@ -55,6 +55,7 @@ function redraw() {
   renderModeBar();
   renderLangBar();
   renderDifficultyBar();
+  LAB.refreshTutorial();
 }
 
 // Until a case report is submitted the chip shows progress, not a score, so it cannot
@@ -352,6 +353,8 @@ $('#resetMode').addEventListener('click', e => {
   save();
 });
 
+$('#tutorialBtn').addEventListener('click', () => LAB.openTutorial());
+
 $('#newCase').addEventListener('click', () => startCase(Math.floor(Math.random() * 1e9)));
 
 $('#seedCase').addEventListener('click', () => {
@@ -388,5 +391,8 @@ if (saved) {
 }
 
 window.addEventListener('beforeunload', save);
+
+// A first-time visitor gets the tour once; after that it is only the Tutorial button.
+LAB.openTutorialIfFirstVisit();
 
 })(window.LAB);

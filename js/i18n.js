@@ -14,11 +14,12 @@ const { ZH_SAMPLES } = LAB;
 const { ZH_BIO } = LAB;
 const { ZH_CASE } = LAB;
 const { ZH_SIM } = LAB;
+const { ZH_TUTORIAL } = LAB;
 
 const LANGS = ['en', 'both', 'zh'];
 const STORAGE_KEY = 'cb-lab-lang';
 
-const ZH = Object.assign({}, ZH_UI, ZH_DEVICES, ZH_SAMPLES, ZH_BIO, ZH_CASE, ZH_SIM);
+const ZH = Object.assign({}, ZH_UI, ZH_DEVICES, ZH_SAMPLES, ZH_BIO, ZH_CASE, ZH_SIM, ZH_TUTORIAL);
 
 let lang = 'en';
 try {
