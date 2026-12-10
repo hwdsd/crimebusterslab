@@ -407,17 +407,23 @@
 .chem-info { grid-template-columns: 1fr; }
 
 /* ── tutorial pop-over ── */
-.tutorial {
-  position: fixed; inset: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
-  background: rgba(15, 27, 45, .55);
-}
+.tutorial { position: fixed; inset: 0; z-index: 100; }
 .tutorial[hidden] { display: none; }
+.tutorial:not(.has-target) { background: rgba(15, 27, 45, .55); }
+.tutorial-spot {
+  position: fixed; pointer-events: none; border-radius: 12px;
+  outline: 3px solid #ffd23f; outline-offset: 0;
+  box-shadow: 0 0 0 9999px rgba(15, 27, 45, .55);
+  animation: tutorial-pulse 1.8s ease-in-out infinite;
+}
+@keyframes tutorial-pulse { 50% { outline-color: rgba(255, 210, 63, .45); } }
+@media (prefers-reduced-motion: reduce) { .tutorial-spot { animation: none; } }
 .tutorial-card {
-  position: relative; width: min(560px, 100%); max-height: calc(100vh - 2rem); overflow-y: auto;
-  background: var(--panel); border-radius: 16px; padding: 1.4rem 1.6rem 1.2rem;
+  position: fixed; width: min(380px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto;
+  background: var(--panel); border-radius: 16px; padding: 1.2rem 1.4rem 1rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
 }
+.tutorial-card.centered { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 16px)); }
 .tutorial-card h2 { font-size: 1.3rem; margin-bottom: .7rem; }
 .tutorial-card ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
 .tutorial-card li { margin-bottom: .35rem; }
